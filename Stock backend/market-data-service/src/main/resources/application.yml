@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: market-data-service
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+server:
+  port: 8082
+
+# Price update interval in milliseconds
+market:
+  price-update-interval: 2000  # Update prices every 2 seconds
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
