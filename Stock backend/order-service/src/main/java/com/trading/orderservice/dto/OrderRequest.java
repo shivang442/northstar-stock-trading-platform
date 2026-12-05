@@ -8,7 +8,8 @@ import lombok.Data;
 
 @Data
 public class OrderRequest {
-    @NotBlank private String userId;
+    // The API gateway supplies this from the validated JWT, not from the browser request.
+    private String userId;
     @NotBlank private String symbol;
     @NotNull private OrderType type;
     @Min(1) private int quantity;

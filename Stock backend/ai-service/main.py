@@ -3,9 +3,9 @@ from pydantic import BaseModel
 from typing import Optional
 import uvicorn
 import logging
-import os
 import anthropic
 import json
+import os
 from datetime import datetime
 
 logging.basicConfig(level=logging.INFO)

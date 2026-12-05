@@ -4,11 +4,11 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cloud.gateway.filter.GatewayFilter;
 import org.springframework.cloud.gateway.filter.factory.AbstractGatewayFilterFactory;
-import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.server.reactive.ServerHttpRequest;
 import org.springframework.stereotype.Component;
@@ -32,9 +32,10 @@ import java.security.Key;
  * Clean separation of responsibilities.
  */
 @Component
-@Slf4j
 public class JwtAuthFilter extends
         AbstractGatewayFilterFactory<JwtAuthFilter.Config> {
+
+    private static final Logger log = LoggerFactory.getLogger(JwtAuthFilter.class);
 
     @Value("${jwt.secret}")
     private String secret;
@@ -49,10 +50,6 @@ public class JwtAuthFilter extends
 
             ServerHttpRequest request = exchange.getRequest();
             String path = request.getPath().toString();
-
-            if (HttpMethod.OPTIONS.equals(request.getMethod())) {
-                return chain.filter(exchange);
-            }
 
             // Skip JWT for public endpoints
             if (isPublicEndpoint(path)) {

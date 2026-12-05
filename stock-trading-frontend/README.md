@@ -44,7 +44,7 @@ npm run dev
 
 ## Notes / backend items to verify
 
-1. **CORS:** the API Gateway allows `http://localhost:5173` and `http://localhost:5174` with `Authorization` and `Content-Type` headers and `GET, POST, PUT, PATCH, DELETE, OPTIONS` methods. OPTIONS preflight requests bypass JWT authentication; protected endpoints still require a valid JWT. Configure WebSocket/SockJS allowed origins separately as appropriate; the current WebSocket config uses `*`.
+1. **CORS:** the uploaded API Gateway configuration does not show a CORS policy. Allow your frontend origin (for local Vite, `http://localhost:5173`) for the gateway, including `Authorization` and `Content-Type` headers and `GET, POST, OPTIONS` methods. Configure WebSocket/SockJS allowed origins as appropriate; the current WebSocket config uses `*`.
 2. **Simulated market prices:** `MarketDataService` explicitly describes a random-walk simulation and updates prices every 2 seconds. The UI labels these as simulated; they are not live NSE/BSE prices.
 3. **Chart history:** the supplied market controller exposes current stock list and individual quotes, but no OHLC/time-series history endpoint. The UI therefore does not invent historical candles. The mini trend visual is decorative, not historical trading data.
 4. **Order types:** the supplied `OrderRequest` accepts only `symbol`, `type` (`BUY`/`SELL`) and `quantity`. This frontend submits those exact fields. No limit-price order support is assumed.
